@@ -39,7 +39,7 @@ Type text into the input field.
 
 The avatar signs it in real time.
 
-🗂️ Project Structure
+Project Structure
 ASLAvatar/
 ├── Assets/
 │   ├── Main/                 # Main.unity (Main scene)
