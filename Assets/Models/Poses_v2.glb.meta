@@ -1,5 +1,10 @@
 fileFormatVersion: 2
 guid: 37bb0930625cc684ba0ae32bf36b818f
+importerOverride:
+  nativeImporterType: 2089858483
+  scriptedImporterType:
+    serializedVersion: 2
+    Hash: 4f05c75fc3ec5b1f79d9127e612c33dd
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
