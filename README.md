@@ -1,81 +1,97 @@
-# ASL Text-to-Sign Avatar
+# ASL Avatar – Text to Sign
 
-A prototype system that converts **text input** into **American Sign Language (ASL) animations** using a 3D avatar in Unity.  
-
+A real-time **Text → Sign Language Avatar** system.  
+Users type text into a simple UI, and a 3D avatar performs the corresponding American Sign Language (ASL) letters and gestures.
 
 ---
 
 ## Features
-- **Text Input (UI field)** → enter letters/words.
-- **Dictionary Mapping** → links text tokens to ASL gestures.
-- **Animation Controller** → Unity Animator triggers prebuilt animations.
-- **Avatar Playback** → Blender-based avatar performs signs in real time.
-- 
+- Text input via Unity UI.
+- Dictionary-based mapping from text tokens → ASL gestures.
+- Animation playback using Unity Animator.
+- 3D avatar integration with GLB/FBX models.
+- Smooth animation transitions with cross-fade blending.
+- Modular design for future expansion (full ASL alphabet, dynamic gestures).
 
 ---
 
-## Technologies
-- **Unity 6 (LTS)** with URP  
-- **Blender** for rigged avatar + animation export (GLB/FBX)  
-- **C# scripts** for input handling and animator triggers  
-- **GitLab** (`main`, `develop`, `feature/*`)  
+##  Requirements
+- Unity **6.0 LTS**  
+- Git LFS (for large binary files like `.glb`, `.fbx`, `.anim`)
 
 ---
 
-## 📂 Project Structure
-ASLAvatar/
-├── Assets/
-│ ├── Models/ # GLB/FBX avatar & poses
-│ ├── Animations/ # Animator + keyframes
-│ ├── Scripts/ # Unity C# scripts
-│ ├── Scenes/ # Unity scenes
-│ └── Textures/ # Materials, fonts
-├── Docs/ # Reports & diagrams
-└── README.md
+## ▶How to Run
 
-
----
-
-## 🔧 Setup & Run
-1. Clone the repository:
+1. **Clone the repository**
    ```bash
    git clone <repo-url>
    cd ASLAvatar
+   
+   Open in Unity (Unity Hub → Add Project → Select this folder).
 
+Load the main scene
+Assets/Main.unity
 
-Open in Unity 6 LTS.
+Enter Play Mode
 
-Load scene:
+Type text into the input field.
 
-Assets/Scenes/Main.unity
+The avatar signs it in real time.
 
-
-Enter Play Mode → Type text in the UI → Avatar signs it in real time.
-
+🗂️ Project Structure
+ASLAvatar/
+├── Assets/
+│   ├── Main/                 # Main.unity (Main scene)
+│   ├── Models/               # GLB/FBX avatar + poses
+│   ├── Old Model/            # Previous models kept for reference
+│   ├── Scenes/               # (contains only SampleScene.unity)
+│   ├── Scripts/              # C# scripts (Text → Animation mapping, playback)
+│   ├── Settings/             # Unity settings
+│   ├── TextMesh Pro/         # Fonts and UI text rendering
+│   ├── Videos/               # Demo or test videos
+│   └── Materials/            # Skybox, shaders, textures
+└── README.md
 Branching Workflow
 
 main → Stable, reviewed, ready for demo.
 
 develop → Latest integrated changes.
 
-feature/* → Temporary feature branches.
+feature/* → Temporary branches for experiments.
 
-Merge strategy:
+Merge Strategy
 
-Feature → Develop
+feature → develop
 
-Develop → Main (via Merge Request when stable)
+develop → main (after testing & review).
 
-👥 Team Members
+System Architecture
+Text Input (UI)
+        ↓
+Dictionary Mapping
+        ↓
+Animation Controller (Animator)
+        ↓
+Avatar Playback (3D Model)
 
-Tabish Khan – Avatar integration, Unity animations, system design
+Contributors
 
-Kashan Sardar – Text mapping, dictionary logic, Unity scripting
+Tabish Khan – Unity integration, avatar playback, animations
 
- Current Progress
+Kashan Sardar – Text processing, dictionary mapping
 
-✅ POC 1: Sign → Text (MediaPipe + CNN).
+Both – Testing, debugging, documentation
 
-✅ POC 2: Text → Sign (Unity Avatar).
+Future Work
 
-⏳ Next: Expand to full ASL dictionary + AR/VR support.
+Expand dataset to include the full ASL alphabet.
+
+Add dynamic gestures (YES, NO, THANK YOU).
+
+Optimize avatar animations for VR/AR integration.
+Voice to Sign
+
+License
+
+For academic/research use at Technische Universität Ilmenau.
